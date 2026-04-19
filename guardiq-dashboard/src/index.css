@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .animate-pulse-once {
+    animation: custom-pulse 1.5s ease-out 1;
+  }
+}
+
+@keyframes custom-pulse {
+  0% {
+    background-color: rgba(59, 130, 246, 0.3); /* Blue flush */
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+/* Optional Custom Scrollbar for better UI wrapper */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #1f2937; 
+}
+::-webkit-scrollbar-thumb {
+  background: #374151; 
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4b5563; 
+}
+
+/* Map override to fit nicely inside container in dark mode */
+.leaflet-container {
+  background: #111827 !important; 
+  font-family: inherit;
+}

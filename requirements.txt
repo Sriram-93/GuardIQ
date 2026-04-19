@@ -1,0 +1,90 @@
+# ============================================================
+# GuardIQ – SIM Swap Fraud Prevention Agent
+# requirements.txt
+# ============================================================
+
+# ─── Web Framework ──────────────────────────────────────────
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+python-multipart==0.0.12
+httpx==0.27.2
+
+# ─── Async & Concurrency ────────────────────────────────────
+anyio==4.6.2
+asyncio-throttle==1.0.2
+
+# ─── Data Validation & Settings ─────────────────────────────
+pydantic==2.9.2
+pydantic-settings==2.6.1
+python-dotenv==1.0.1
+email-validator==2.2.0
+
+# ─── Database – PostgreSQL ───────────────────────────────────
+sqlalchemy==2.0.36
+asyncpg==0.30.0
+alembic==1.14.0
+greenlet==3.1.1
+
+# ─── Database – Redis ────────────────────────────────────────
+redis[hiredis]==5.2.0   # redis.asyncio is built-in since redis-py 4.2
+
+# ─── LangChain Ecosystem ────────────────────────────────────
+langchain==0.3.9
+langchain-core==0.3.21
+langchain-community==0.3.9
+langchain-groq==0.2.1
+langchain-aws==0.2.7
+langgraph==0.2.56
+langgraph-checkpoint==2.0.8
+langgraph-checkpoint-postgres==2.0.7
+
+# ─── LLM Providers ──────────────────────────────────────────
+groq==0.11.0
+boto3==1.35.80         # AWS Bedrock (optional; used if AWS creds present)
+botocore==1.35.80
+
+# ─── PyTorch (CPU-only – safe for AMD Radeon / no NVIDIA) ──
+# NOTE: Install BEFORE sentence-transformers to avoid CUDA wheel download
+# If you have an AMD GPU with ROCm support, replace with the ROCm wheel:
+#   pip install torch --index-url https://download.pytorch.org/whl/rocm6.2
+torch==2.4.1+cpu ; sys_platform == "linux"
+torch==2.4.1 ; sys_platform != "linux"
+torchvision==0.19.1+cpu ; sys_platform == "linux"
+
+# ─── Vector Store / Embeddings ──────────────────────────────
+sentence-transformers==3.3.1
+faiss-cpu==1.9.0          # CPU FAISS – no CUDA dependency
+
+# ─── ML / Data Science ──────────────────────────────────────
+numpy==1.26.4
+scikit-learn==1.5.2
+pandas==2.2.3
+
+# ─── Security & Auth ────────────────────────────────────────
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+cryptography==43.0.3
+
+# ─── Observability & Logging ────────────────────────────────
+structlog==24.4.0
+prometheus-client==0.21.1
+opentelemetry-api==1.28.2
+opentelemetry-sdk==1.28.2
+opentelemetry-instrumentation-fastapi==0.49b2
+opentelemetry-instrumentation-sqlalchemy==0.49b2
+opentelemetry-instrumentation-redis==0.49b2
+
+# ─── Utilities ──────────────────────────────────────────────
+tenacity==9.0.0
+cachetools==5.5.0
+python-dateutil==2.9.0
+pytz==2024.2
+shortuuid==1.0.13
+phonenumbers==8.13.49
+
+# ─── Testing ────────────────────────────────────────────────
+pytest==8.3.3
+pytest-asyncio==0.24.0
+pytest-cov==6.0.0
+# httpx already listed above (shared with async test client)
+factory-boy==3.3.1
